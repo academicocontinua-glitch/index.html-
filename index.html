@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JARVIS | Planificación Gantt</title>
+
 <style>
 :root{
   --bg:#0b1430;
@@ -18,7 +19,9 @@
   --red:#ef6859;
   --green:#51c99b;
 }
+
 *{box-sizing:border-box}
+
 body{
   margin:0;
   background:var(--bg);
@@ -26,607 +29,1419 @@ body{
   font-family:Inter,Segoe UI,Arial,sans-serif;
   font-size:14px;
 }
+
 button,input,select{font:inherit}
 button{cursor:pointer}
-.app{max-width:1600px;margin:auto;padding:28px}
+
+.app{
+  max-width:1600px;
+  margin:auto;
+  padding:28px;
+}
+
 .header{
- display:flex;justify-content:space-between;
- align-items:center;gap:20px;flex-wrap:wrap;
- margin-bottom:28px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+  margin-bottom:28px;
 }
-.brand{display:flex;align-items:center;gap:12px}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
 .logo{
- width:44px;height:44px;border-radius:12px;
- background:linear-gradient(135deg,#536af2,#37b7c1);
- display:grid;place-items:center;font-size:22px;font-weight:900;
+  width:44px;
+  height:44px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#536af2,#37b7c1);
+  display:grid;
+  place-items:center;
+  font-size:22px;
+  font-weight:900;
 }
-.brand h2{margin:0;font-size:21px}
+
+.brand h2{
+  margin:0;
+  font-size:21px;
+}
+
 .brand small{color:var(--muted)}
-.actions{display:flex;gap:9px;flex-wrap:wrap}
+
+.actions{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+}
+
 .btn{
- padding:10px 15px;border:1px solid var(--line);
- border-radius:9px;background:var(--panel);
- color:var(--text);
+  padding:10px 15px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:var(--panel);
+  color:var(--text);
 }
-.btn.primary{background:#5267e8;border-color:#5267e8}
+
+.btn.primary{
+  background:#5267e8;
+  border-color:#5267e8;
+}
+
 .btn:hover{filter:brightness(1.15)}
-h1{font-size:30px;margin:0 0 9px;letter-spacing:-1px}
-.subtitle{color:var(--muted);margin:0;line-height:1.6}
+
+h1{
+  font-size:30px;
+  margin:0 0 9px;
+  letter-spacing:-1px;
+}
+
+.subtitle{
+  color:var(--muted);
+  margin:0;
+  line-height:1.6;
+}
+
 .intro{margin-bottom:25px}
+
 .kpis{
- display:grid;grid-template-columns:repeat(4,1fr);
- gap:14px;margin-bottom:25px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-bottom:25px;
 }
+
 .kpi{
- background:var(--panel);border:1px solid var(--line);
- border-radius:13px;padding:19px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:19px;
 }
-.kpi-label{color:var(--muted);font-size:12px}
-.kpi-value{font-size:29px;font-weight:800;margin:8px 0}
-.kpi-foot{font-size:11px;color:var(--muted)}
-.kpi-icon{float:right;font-size:20px}
+
+.kpi-label{
+  color:var(--muted);
+  font-size:12px;
+}
+
+.kpi-value{
+  font-size:29px;
+  font-weight:800;
+  margin:8px 0;
+}
+
+.kpi-foot{
+  font-size:11px;
+  color:var(--muted);
+}
+
+.kpi-icon{
+  float:right;
+  font-size:20px;
+}
+
 .panel{
- background:var(--panel);
- border:1px solid var(--line);
- border-radius:14px;
- padding:19px;margin-bottom:22px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:19px;
+  margin-bottom:22px;
 }
+
 .panel-head{
- display:flex;justify-content:space-between;
- align-items:center;gap:12px;flex-wrap:wrap;
- margin-bottom:17px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:17px;
 }
-.panel-head h2{font-size:18px;margin:0}
-.panel-head p{color:var(--muted);margin:5px 0 0;font-size:12px}
-.filters{display:flex;gap:9px;flex-wrap:wrap}
+
+.panel-head h2{
+  font-size:18px;
+  margin:0;
+}
+
+.panel-head p{
+  color:var(--muted);
+  margin:5px 0 0;
+  font-size:12px;
+}
+
+.filters{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+}
+
 select,input{
- background:var(--bg);color:var(--text);
- border:1px solid var(--line);border-radius:8px;
- padding:9px 12px;outline:none;
+  background:var(--bg);
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:9px 12px;
+  outline:none;
 }
+
 .timeline-wrap{overflow-x:auto}
+
 .timeline{min-width:1100px}
+
 .timeline-header,.task-row{
- display:grid;grid-template-columns:270px minmax(0,1fr);
+  display:grid;
+  grid-template-columns:270px minmax(0,1fr);
 }
+
 .timeline-header{
- position:sticky;top:0;background:var(--panel);
- z-index:5;border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  background:var(--panel);
+  z-index:5;
+  border-bottom:1px solid var(--line);
 }
+
 .task-label{
- padding:12px 10px 12px 0;
- font-weight:650;
+  padding:12px 10px 12px 0;
+  font-weight:650;
 }
+
 .time-head{
- display:grid;grid-template-columns:repeat(14,1fr);
- min-height:56px;
+  display:grid;
+  grid-template-columns:repeat(14,1fr);
+  min-height:56px;
 }
+
 .week{
- border-left:1px solid var(--line);
- padding:7px 5px;font-size:11px;color:var(--mut);
+  border-left:1px solid var(--line);
+  padding:7px 5px;
+  font-size:11px;
+  color:var(--muted);
 }
-.week b{display:block;color:var(--text);font-size:11px;margin-bottom:5px}
+
+.week b{
+  display:block;
+  color:var(--text);
+  font-size:11px;
+  margin-bottom:5px;
+}
+
 .section-title{
- padding:16px 0 9px;
- font-weight:800;color:#91a8ff;
- border-bottom:1px solid var(--line);
+  padding:16px 0 9px;
+  font-weight:800;
+  color:#91a8ff;
+  border-bottom:1px solid var(--line);
 }
+
 .task-row{
- min-height:43px;border-bottom:1px solid #253353;
+  min-height:43px;
+  border-bottom:1px solid #253353;
 }
+
 .task-label{
- font-size:12px;line-height:1.4;
- display:flex;align-items:center;gap:7px;
+  font-size:12px;
+  line-height:1.4;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
 }
-.task-label small{display:block;color:var(--mut);font-weight:400}
+
+.task-label small{
+  display:block;
+  color:var(--muted);
+  font-weight:400;
+}
+
 .track{
- position:relative;min-height:43px;
- background-image:linear-gradient(to right,transparent calc(100% - 1px),var(--line) calc(100% - 1px));
- background-size:calc(100% / 14) 100%;
+  position:relative;
+  min-height:43px;
+  background-image:linear-gradient(
+    to right,
+    transparent calc(100% - 1px),
+    var(--line) calc(100% - 1px)
+  );
+  background-size:calc(100% / 14) 100%;
 }
+
 .track:after{
- content:"";position:absolute;top:0;bottom:0;
- left:calc(9 / 98 * 100%);
- width:calc(7 / 98 * 100%);
- background:rgba(239,104,89,.10);
- pointer-events:none;
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:calc(66 / 98 * 100%);
+  width:calc(7 / 98 * 100%);
+  background:rgba(239,104,89,.10);
+  pointer-events:none;
 }
+
 .bar{
- position:absolute;height:9px;top:16px;
- border-radius:5px;z-index:2;
- min-width:3px;
+  position:absolute;
+  height:9px;
+  top:16px;
+  border-radius:5px;
+  z-index:2;
+  min-width:3px;
 }
+
 .bar.blue{background:var(--blue)}
 .bar.teal{background:var(--teal)}
 .bar.yellow{background:var(--yellow)}
 .bar.gray{background:#697ba8}
 .bar.red{background:var(--red)}
+
 .marker{
- position:absolute;top:13px;width:13px;height:13px;
- transform:translateX(-50%) rotate(45deg);
- z-index:3;background:var(--yellow);
- border:2px solid var(--yellow);
+  position:absolute;
+  top:13px;
+  width:13px;
+  height:13px;
+  transform:translateX(-50%) rotate(45deg);
+  z-index:3;
+  background:var(--yellow);
+  border:2px solid var(--yellow);
 }
+
 .marker.hollow{background:var(--panel)}
+
 .marker.line{
- width:3px;height:22px;top:10px;
- background:var(--text);transform:translateX(-50%);
+  width:3px;
+  height:22px;
+  top:10px;
+  background:var(--text);
+  transform:translateX(-50%);
 }
+
 .marker.start{
- width:4px;height:25px;top:9px;
- background:var(--red);transform:translateX(-50%);
+  width:4px;
+  height:25px;
+  top:9px;
+  background:var(--red);
+  transform:translateX(-50%);
 }
+
 .legend{
- display:flex;gap:18px;flex-wrap:wrap;
- margin-top:17px;color:var(--mut);font-size:11px;
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+  margin-top:17px;
+  color:var(--muted);
+  font-size:11px;
 }
-.legend span{display:flex;align-items:center;gap:7px}
-.legend i{width:19px;height:8px;border-radius:4px}
+
+.legend span{
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+
+.legend i{
+  width:19px;
+  height:8px;
+  border-radius:4px;
+}
+
 .window{
- display:grid;grid-template-columns:repeat(5,1fr);gap:12px;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:12px;
 }
+
 .day{
- background:var(--bg);border:1px solid var(--line);
- border-radius:11px;padding:12px;min-width:0;
- display:flex;flex-direction:column;gap:9px;
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:12px;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
 }
-.day h3{margin:0;font-size:16px}
-.day-sub{font-size:11px;color:var(--mut)}
+
+.day h3{
+  margin:0;
+  font-size:16px;
+}
+
+.day-sub{
+  font-size:11px;
+  color:var(--muted);
+}
+
 .program{
- padding:9px;border:1px solid var(--line);
- background:var(--panel);border-radius:8px;
- font-size:11px;line-height:1.5;
+  padding:9px;
+  border:1px solid var(--line);
+  background:var(--panel);
+  border-radius:8px;
+  font-size:11px;
+  line-height:1.5;
 }
-.program strong{display:block;margin-bottom:4px}
-.program small{color:var(--mut)}
+
+.program strong{
+  display:block;
+  margin-bottom:4px;
+}
+
+.program small{color:var(--muted)}
+
 .program.master{border-color:#a99b48}
+
 .dot{
- display:inline-block;width:7px;height:7px;
- border-radius:50%;margin-right:5px;
+  display:inline-block;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  margin-right:5px;
 }
+
 .master-foot{
- margin-top:auto;padding-top:10px;
- border-top:1px solid var(--line);
- font-size:10px;color:var(--yellow);
+  margin-top:auto;
+  padding-top:10px;
+  border-top:1px solid var(--line);
+  font-size:10px;
+  color:var(--yellow);
 }
+
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:650px}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:650px;
+}
+
 th,td{
- padding:12px 10px;text-align:left;
- border-bottom:1px solid var(--line);
+  padding:12px 10px;
+  text-align:left;
+  border-bottom:1px solid var(--line);
 }
-th{font-size:11px;color:var(--mut);font-weight:600}
+
+th{
+  font-size:11px;
+  color:var(--muted);
+  font-weight:600;
+}
+
 td{font-size:12px}
+
 .status{
- padding:4px 8px;border-radius:20px;
- font-size:10px;background:#1b3850;color:#63d4bc;
+  padding:4px 8px;
+  border-radius:20px;
+  font-size:10px;
+  background:#1b3850;
+  color:#63d4bc;
 }
-.status.pending{background:#463d20;color:var(--yellow)}
-.status.late{background:#492b32;color:#ff9385}
+
+.status.pending{
+  background:#463d20;
+  color:var(--yellow);
+}
+
+.status.late{
+  background:#492b32;
+  color:#ff9385;
+}
+
 .progress{
- width:100px;height:6px;background:#263452;
- border-radius:10px;overflow:hidden;
+  width:100px;
+  height:6px;
+  background:#263452;
+  border-radius:10px;
+  overflow:hidden;
 }
-.progress span{display:block;height:100%;background:var(--teal)}
-.empty{text-align:center;color:var(--mut);padding:25px}
+
+.progress span{
+  display:block;
+  height:100%;
+  background:var(--teal);
+}
+
+.empty{
+  text-align:center;
+  color:var(--muted);
+  padding:25px;
+}
+
 .modal-bg{
- position:fixed;inset:0;background:#0009;
- display:none;place-items:center;z-index:20;padding:15px;
+  position:fixed;
+  inset:0;
+  background:#0009;
+  display:none;
+  place-items:center;
+  z-index:20;
+  padding:15px;
 }
+
 .modal{
- width:min(480px,100%);background:var(--panel);
- border:1px solid var(--line);border-radius:15px;padding:22px;
+  width:min(480px,100%);
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:22px;
 }
+
 .modal h2{margin:0 0 18px}
+
 .form-group{margin-bottom:13px}
-.form-group label{display:block;color:var(--mut);margin-bottom:6px;font-size:12px}
-.form-group input,.form-group select{width:100%}
-.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+
+.form-group label{
+  display:block;
+  color:var(--muted);
+  margin-bottom:6px;
+  font-size:12px;
+}
+
+.form-group input,
+.form-group select{width:100%}
+
+.modal-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:9px;
+  margin-top:18px;
+}
+
 .toast{
- position:fixed;bottom:20px;right:20px;
- background:#1b3850;border:1px solid var(--teal);
- border-radius:9px;padding:13px 18px;
- display:none;z-index:30;
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#1b3850;
+  border:1px solid var(--teal);
+  border-radius:9px;
+  padding:13px 18px;
+  display:none;
+  z-index:30;
 }
+
 @media(max-width:900px){
- .kpis{grid-template-columns:repeat(2,1fr)}
- .window{grid-template-columns:repeat(2,1fr)}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .window{grid-template-columns:repeat(2,1fr)}
 }
+
 @media(max-width:550px){
- .app{padding:15px}
- .kpis{grid-template-columns:1fr 1fr;gap:8px}
- .kpi{padding:12px}
- .kpi-value{font-size:23px}
- .window{grid-template-columns:1fr}
- h1{font-size:24px}
+  .app{padding:15px}
+  .kpis{grid-template-columns:1fr 1fr;gap:8px}
+  .kpi{padding:12px}
+  .kpi-value{font-size:23px}
+  .window{grid-template-columns:1fr}
+  h1{font-size:24px}
 }
 </style>
 </head>
+
 <body>
+
 <div class="app">
 
 <header class="header">
- <div class="brand">
-  <div class="logo">J</div>
-  <div>
-   <h2>JARVIS <span style="color:#687ff4">+</span></h2>
-   <small>Gestión y planificación académica</small>
+  <div class="brand">
+    <div class="logo">J</div>
+    <div>
+      <h2>JARVIS <span style="color:#687ff4">+</span></h2>
+      <small>Gestión y planificación académica</small>
+    </div>
   </div>
- </div>
- <div class="actions">
-  <button class="btn" onclick="window.print()">Exportar / Imprimir</button>
-  <button class="btn primary" onclick="openModal()">+ Nueva actividad</button>
- </div>
+
+  <div class="actions">
+    <button class="btn" onclick="window.print()">
+      Exportar / Imprimir
+    </button>
+    <button class="btn primary" onclick="openModal()">
+      + Nueva actividad
+    </button>
+  </div>
 </header>
 
 <section class="intro">
- <h1>Planificación de programas</h1>
- <p class="subtitle">Cronograma general de alistamiento, comercialización, eventos e inicio de programas.<br>Periodo diciembre 2026 – marzo 2027.</p>
+  <h1>Planificación de programas</h1>
+  <p class="subtitle">
+    Cronograma general de alistamiento, comercialización, eventos e inicio de programas.
+    <br>Periodo diciembre 2026 – marzo 2027.
+  </p>
 </section>
 
 <section class="kpis">
- <div class="kpi">
-  <span class="kpi-icon">▦</span>
-  <div class="kpi-label">Programas planificados</div>
-  <div class="kpi-value" id="total">22</div>
-  <div class="kpi-foot">Total de programas registrados</div>
- </div>
- <div class="kpi">
-  <span class="kpi-icon">◷</span>
-  <div class="kpi-label">Actividades</div>
-  <div class="kpi-value" id="activities">11</div>
-  <div class="kpi-foot">Acciones transversales</div>
- </div>
- <div class="kpi">
-  <span class="kpi-icon">✓</span>
-  <div class="kpi-label">En ejecución</div>
-  <div class="kpi-value">14</div>
-  <div class="kpi-foot">Indicador de ejemplo</div>
- </div>
- <div class="kpi">
-  <span class="kpi-icon">!</span>
-  <div class="kpi-label">Alertas</div>
-  <div class="kpi-value">2</div>
-  <div class="kpi-foot">Indicador de ejemplo</div>
- </div>
+
+  <div class="kpi">
+    <span class="kpi-icon">▦</span>
+    <div class="kpi-label">Programas planificados</div>
+    <div class="kpi-value" id="total">22</div>
+    <div class="kpi-foot">Total de programas registrados</div>
+  </div>
+
+  <div class="kpi">
+    <span class="kpi-icon">◷</span>
+    <div class="kpi-label">Actividades</div>
+    <div class="kpi-value" id="activities">11</div>
+    <div class="kpi-foot">Acciones transversales</div>
+  </div>
+
+  <div class="kpi">
+    <span class="kpi-icon">✓</span>
+    <div class="kpi-label">En ejecución</div>
+    <div class="kpi-value">14</div>
+    <div class="kpi-foot">Indicador de ejemplo</div>
+  </div>
+
+  <div class="kpi">
+    <span class="kpi-icon">!</span>
+    <div class="kpi-label">Alertas</div>
+    <div class="kpi-value">2</div>
+    <div class="kpi-foot">Indicador de ejemplo</div>
+  </div>
+
 </section>
 
 <section class="panel">
- <div class="panel-head">
-  <div>
-   <h2>Calendario de inicios</h2>
-   <p>Distribución de programas por fecha de inicio</p>
+
+  <div class="panel-head">
+    <div>
+      <h2>Calendario de inicios</h2>
+      <p>Distribución de programas por fecha de inicio</p>
+    </div>
+
+    <div class="filters">
+      <select id="windowArea" onchange="renderWindow()">
+        <option value="">Todas las áreas</option>
+      </select>
+
+      <select id="windowType" onchange="renderWindow()">
+        <option value="">Todos los tipos</option>
+        <option value="M">Con masterclass</option>
+        <option value="R">Re-edición</option>
+      </select>
+    </div>
   </div>
-  <div class="filters">
-   <select id="windowArea" onchange="renderWindow()">
-    <option value="">Todas las áreas</option>
-   </select>
-   <select id="windowType" onchange="renderWindow()">
-    <option value="">Todos los tipos</option>
-    <option value="M">Con masterclass</option>
-    <option value="R">Re-edición</option>
-   </select>
+
+  <div class="window" id="window"></div>
+
+  <div class="legend">
+    <span>
+      <i style="background:var(--yellow)"></i>
+      Lanzamiento con masterclass
+    </span>
+    <span>
+      <i style="background:var(--panel);border:1px solid var(--line)"></i>
+      Re-edición
+    </span>
   </div>
- </div>
- <div class="window" id="window"></div>
- <div class="legend">
-  <span><i style="background:var(--yellow)"></i>Lanzamiento con masterclass</span>
-  <span><i style="background:var(--panel);border:1px solid var(--line)"></i>Re-edición</span>
- </div>
+
 </section>
 
 <section class="panel">
- <div class="panel-head">
-  <div>
-   <h2>Diagrama de Gantt</h2>
-   <p>Seguimiento temporal de actividades y programas</p>
+
+  <div class="panel-head">
+    <div>
+      <h2>Diagrama de Gantt</h2>
+      <p>Seguimiento temporal de actividades y programas</p>
+    </div>
+
+    <div class="filters">
+
+      <select id="filterType" onchange="renderGantt()">
+        <option value="">Todos los programas</option>
+        <option value="M">Con masterclass</option>
+        <option value="R">Re-ediciones</option>
+      </select>
+
+      <select id="filterArea" onchange="renderGantt()">
+        <option value="">Todas las áreas</option>
+      </select>
+
+      <select id="groupBy" onchange="renderGantt()">
+        <option value="date">Agrupar por inicio</option>
+        <option value="area">Agrupar por área</option>
+      </select>
+
+    </div>
   </div>
-  <div class="filters">
-   <select id="filterType" onchange="renderGantt()">
-    <option value="">Todos los programas</option>
-    <option value="M">Con masterclass</option>
-    <option value="R">Re-ediciones</option>
-   </select>
-   <select id="filterArea" onchange="renderGantt()">
-    <option value="">Todas las áreas</option>
-   </select>
-   <select id="groupBy" onchange="renderGantt()">
-    <option value="date">Agrupar por inicio</option>
-    <option value="area">Agrupar por área</option>
-   </select>
+
+  <div class="timeline-wrap">
+    <div class="timeline" id="gantt"></div>
   </div>
- </div>
- <div class="timeline-wrap">
-  <div class="timeline" id="gantt"></div>
- </div>
- <div class="legend">
-  <span><i style="background:var(--blue)"></i>Alistamiento</span>
-  <span><i style="background:var(--teal)"></i>Comercialización</span>
-  <span><i style="background:var(--yellow)"></i>Eventos</span>
-  <span>◆ Hitos</span>
-  <span>┃ Comité</span>
-  <span><i style="background:var(--red)"></i>Inicio</span>
-  <span><i style="background:#697ba8"></i>Acompañamiento</span>
- </div>
+
+  <div class="legend">
+    <span><i style="background:var(--blue)"></i>Alistamiento</span>
+    <span><i style="background:var(--teal)"></i>Comercialización</span>
+    <span><i style="background:var(--yellow)"></i>Eventos</span>
+    <span>◆ Hitos</span>
+    <span>┃ Comité</span>
+    <span><i style="background:var(--red)"></i>Inicio</span>
+    <span><i style="background:#697ba8"></i>Acompañamiento</span>
+  </div>
+
 </section>
 
 <section class="panel">
- <div class="panel-head">
-  <div>
-   <h2>Acciones transversales</h2>
-   <p>Actividades generales de planificación y ejecución</p>
+
+  <div class="panel-head">
+    <div>
+      <h2>Acciones transversales</h2>
+      <p>Actividades generales de planificación y ejecución</p>
+    </div>
+
+    <button class="btn" onclick="openModal()">
+      + Agregar tarea
+    </button>
   </div>
-  <button class="btn" onclick="openModal('activity')">+ Agregar tarea</button>
- </div>
- <div class="table-wrap">
-  <table>
-   <thead>
-    <tr><th>Actividad</th><th>Responsable</th><th>Fecha</th><th>Avance</th><th>Estado</th></tr>
-   </thead>
-   <tbody id="activityTable"></tbody>
-  </table>
- </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Actividad</th>
+          <th>Responsable</th>
+          <th>Fecha</th>
+          <th>Avance</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody id="activityTable"></tbody>
+    </table>
+  </div>
+
 </section>
 
 </div>
+
+<!-- MODAL NUEVA ACTIVIDAD -->
 
 <div class="modal-bg" id="modal">
- <div class="modal">
-  <h2>Nueva actividad</h2>
-  <div class="form-group">
-   <label>Nombre de la actividad</label>
-   <input id="newName" placeholder="Ej. Preparación de fichas">
+
+  <div class="modal">
+
+    <h2>Nueva actividad</h2>
+
+    <div class="form-group">
+      <label>Nombre de la actividad</label>
+      <input id="newName" placeholder="Ej. Preparación de fichas">
+    </div>
+
+    <div class="form-group">
+      <label>Responsable</label>
+      <input id="newOwner" placeholder="Nombre del responsable">
+    </div>
+
+    <div class="form-group">
+      <label>Fecha de inicio</label>
+      <input type="date" id="newStart">
+    </div>
+
+    <div class="form-group">
+      <label>Fecha de fin</label>
+      <input type="date" id="newEnd">
+    </div>
+
+    <div class="form-group">
+      <label>Tipo de actividad</label>
+      <select id="newColor">
+        <option value="blue">Alistamiento</option>
+        <option value="teal">Comercialización</option>
+        <option value="yellow">Evento</option>
+        <option value="gray">Acompañamiento</option>
+      </select>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">Cancelar</button>
+      <button class="btn primary" onclick="saveActivity()">Guardar actividad</button>
+    </div>
+
   </div>
-  <div class="form-group">
-   <label>Responsable</label>
-   <input id="newOwner" placeholder="Nombre del responsable">
-  </div>
-  <div class="form-group">
-   <label>Fecha de inicio</label>
-   <input type="date" id="newStart">
-  </div>
-  <div class="form-group">
-   <label>Fecha de fin</label>
-   <input type="date" id="newEnd">
-  </div>
-  <div class="form-group">
-   <label>Tipo de actividad</label>
-   <select id="newColor">
-    <option value="blue">Alistamiento</option>
-    <option value="teal">Comercialización</option>
-    <option value="yellow">Evento</option>
-    <option value="gray">Acompañamiento</option>
-   </select>
-  </div>
-  <div class="modal-actions">
-   <button class="btn" onclick="closeModal()">Cancelar</button>
-   <button class="btn primary" onclick="saveActivity()">Guardar actividad</button>
-  </div>
- </div>
 </div>
+
 <div class="toast" id="toast"></div>
 
 <script>
-const startDate=new Date(2026,11,7);
-const totalDays=98;
-const DAY=86400000;
 
-const areas={
- "Gestión Pública":"#45c1c1",
- "Derecho":"#8ca5ff",
- "Gestión":"#dfbd8f",
- "Salud":"#ff9bb3",
- "Psicología":"#c69aff",
- "Innovación Digital":"#58d3ec",
- "Ingeniería":"#ffad6a",
- "Educación":"#8fdb91",
- "Talento Humano":"#f0d75d"
+// ========================================
+// CONFIGURACIÓN GENERAL
+// ========================================
+
+const startDate = new Date(2026,11,7);
+const totalDays = 98;
+const DAY = 86400000;
+
+// ========================================
+// COLORES POR ÁREA
+// ========================================
+
+const areas = {
+  "Gestión Pública":"#45c1c1",
+  "Derecho":"#8ca5ff",
+  "Gestión":"#dfbd8f",
+  "Salud":"#ff9bb3",
+  "Psicología":"#c69aff",
+  "Innovación Digital":"#58d3ec",
+  "Ingeniería":"#ffad6a",
+  "Educación":"#8fdb91",
+  "Talento Humano":"#f0d75d"
 };
 
-const programs=[
-[11,"Gestión Pública","Asociaciones Público Privadas APP y Proyectos Activos","M"],
-[11,"Ingeniería","Gestión Minera","M"],
-[11,"Derecho","Derecho Administrativo Disciplinario","R"],
-[11,"Educación","Dirección y Gestión Educativa","R"],
-[12,"Derecho","Violencia contra la Mujer y Derechos Humanos","M"],
-[12,"Salud","Telesalud y Telemedicina","M"],
-[12,"Educación","Desarrollo de Contenidos para Formación Virtual con IA","R"],
-[12,"Gestión","Asesoría de Finanzas Personales","R"],
-[15,"Gestión Pública","Contrataciones del Estado","R"],
-[15,"Psicología","Terapias Cognitivo Conductuales","R"],
-[15,"Gestión","Análisis Financiero con Excel y Power BI","R"],
-[15,"Innovación Digital","Automatización de Procesos Empresariales","R"],
-[15,"Educación","Inteligencia Artificial para Docentes","R"],
-[16,"Gestión Pública","Invierte.pe","R"],
-[16,"Derecho","Derecho Laboral Privado","R"],
-[16,"Gestión","Inteligencia Artificial para la Innovación y los Negocios","R"],
-[16,"Salud","Medicina Preventiva y Bienestar","R"],
-[16,"Innovación Digital","Metodologías Ágiles e Innovación","R"],
-[17,"Gestión","Trafficker Digital","M"],
-[17,"Talento Humano","Clima y Cultura Organizacional","M"],
-[17,"Gestión Pública","Gestión de Proyectos de Cooperación Internacional","R"],
-[17,"Derecho","Delitos contra la Administración Pública","R"]
+// ========================================
+// PROGRAMAS DE EJEMPLO
+// ========================================
+
+const programs = [
+
+  [11,"Gestión Pública","Asociaciones Público Privadas APP y Proyectos Activos","M"],
+  [11,"Ingeniería","Gestión Minera","M"],
+  [11,"Derecho","Derecho Administrativo Disciplinario","R"],
+  [11,"Educación","Dirección y Gestión Educativa","R"],
+
+  [12,"Derecho","Violencia contra la Mujer y Derechos Humanos","M"],
+  [12,"Salud","Telesalud y Telemedicina","M"],
+  [12,"Educación","Desarrollo de Contenidos para Formación Virtual con IA","R"],
+  [12,"Gestión","Asesoría de Finanzas Personales","R"],
+
+  [15,"Gestión Pública","Contrataciones del Estado","R"],
+  [15,"Psicología","Terapias Cognitivo Conductuales","R"],
+  [15,"Gestión","Análisis Financiero con Excel y Power BI","R"],
+  [15,"Innovación Digital","Automatización de Procesos Empresariales","R"],
+  [15,"Educación","Inteligencia Artificial para Docentes","R"],
+
+  [16,"Gestión Pública","Invierte.pe","R"],
+  [16,"Derecho","Derecho Laboral Privado","R"],
+  [16,"Gestión","Inteligencia Artificial para la Innovación y los Negocios","R"],
+  [16,"Salud","Medicina Preventiva y Bienestar","R"],
+  [16,"Innovación Digital","Metodologías Ágiles e Innovación","R"],
+
+  [17,"Gestión","Trafficker Digital","M"],
+  [17,"Talento Humano","Clima y Cultura Organizacional","M"],
+  [17,"Gestión Pública","Gestión de Proyectos de Cooperación Internacional","R"],
+  [17,"Derecho","Delitos contra la Administración Pública","R"]
+
 ].map((p,i)=>({
- id:i+1,
- date:new Date(2027,1,p[0]),
- area:p[1],name:p[2],type:p[3]
+
+  id:i+1,
+  date:new Date(2027,1,p[0]),
+  area:p[1],
+  name:p[2],
+  type:p[3]
+
 }));
 
-const activities=[
- ["Completar fichas de programas","Académico", "2026-12-07","2026-12-19",85,"blue"],
- ["Definir docentes y temas","Académico","2026-12-09","2026-12-19",70,"blue"],
- ["Fichas, landings y CRM","Marketing","2027-01-04","2027-01-09",60,"blue"],
- ["B2G nuevas autoridades","Comercial B2G","2027-01-11","2027-02-06",45,"teal"],
- ["Pauta digital por programa","Marketing","2027-01-12","2027-02-18",55,"teal"],
- ["Recompra a exalumnos","Marketing y CRM","2027-01-13","2027-02-17",40,"teal"],
- ["Campaña de referidos","Comercial","2027-01-18","2027-02-18",35,"teal"],
- ["Webinars por área","Marketing","2027-01-18","2027-01-23",20,"yellow"],
- ["Masterclasses D-15","Marketing y docentes","2027-01-27","2027-02-03",10,"yellow"],
- ["Comités go/no-go","Dirección","2027-02-05","2027-02-10",0,"yellow"],
- ["Alertas de deserción","Retención","2027-02-18","2027-03-11",0,"gray"]
+// ========================================
+// ACTIVIDADES TRANSVERSALES
+// ========================================
+
+const activities = [
+
+  ["Completar fichas de programas","Académico","2026-12-07","2026-12-19",85,"blue"],
+
+  ["Definir docentes y temas","Académico","2026-12-09","2026-12-19",70,"blue"],
+
+  ["Fichas, landings y CRM","Marketing","2027-01-04","2027-01-09",60,"blue"],
+
+  ["B2G nuevas autoridades","Comercial B2G","2027-01-11","2027-02-06",45,"teal"],
+
+  ["Pauta digital por programa","Marketing","2027-01-12","2027-02-18",55,"teal"],
+
+  ["Recompra a exalumnos","Marketing y CRM","2027-01-13","2027-02-17",40,"teal"],
+
+  ["Campaña de referidos","Comercial","2027-01-18","2027-02-18",35,"teal"],
+
+  ["Webinars por área","Marketing","2027-01-18","2027-01-23",20,"yellow"],
+
+  ["Masterclasses D-15","Marketing y docentes","2027-01-27","2027-02-03",10,"yellow"],
+
+  ["Comités go/no-go","Dirección","2027-02-05","2027-02-10",0,"yellow"],
+
+  ["Alertas de deserción","Retención","2027-02-18","2027-03-11",0,"gray"]
+
 ].map((a,i)=>({
- id:i+1,name:a[0],owner:a[1],start:a[2],end:a[3],
- progress:a[4],color:a[5]
+
+  id:i+1,
+  name:a[0],
+  owner:a[1],
+  start:a[2],
+  end:a[3],
+  progress:a[4],
+  color:a[5]
+
 }));
 
-function date(y,m,d){return new Date(y,m-1,d)}
-function addDays(d,n){let x=new Date(d);x.setDate(x.getDate()+n);return x}
-function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+// ========================================
+// FUNCIONES DE FECHAS
+// ========================================
+
+function date(y,m,d){
+  return new Date(y,m-1,d);
+}
+
+function addDays(d,n){
+  let x = new Date(d);
+  x.setDate(x.getDate()+n);
+  return x;
+}
+
+function iso(d){
+  return d.getFullYear()+"-"+
+    String(d.getMonth()+1).padStart(2,"0")+"-"+
+    String(d.getDate()).padStart(2,"0");
+}
+
 function fmt(d){
- return d.toLocaleDateString("es-PE",{day:"numeric",month:"short"});
+  return d.toLocaleDateString("es-PE",{
+    day:"numeric",
+    month:"short"
+  });
 }
+
 function pos(d){
- return ((new Date(d)-startDate)/DAY)/totalDays*100;
+  return ((new Date(d)-startDate)/DAY)/totalDays*100;
 }
-function width(a,b){return Math.max(.4,pos(b)-pos(a))}
+
+function width(a,b){
+  return Math.max(.4,pos(b)-pos(a));
+}
+
+// ========================================
+// COMPONENTES DEL GANTT
+// ========================================
+
 function bar(a,b,color,title){
- return `<div class="bar ${color}" style="left:${pos(a)}%;width:${width(a,b)}%" title="${title}"></div>`;
+
+  return `
+    <div
+      class="bar ${color}"
+      style="left:${pos(a)}%;width:${width(a,b)}%"
+      title="${title}">
+    </div>
+  `;
+
 }
+
 function marker(d,type,title){
- return `<div class="marker ${type||''}" style="left:${pos(d)}%" title="${title}"></div>`;
+
+  return `
+    <div
+      class="marker ${type||''}"
+      style="left:${pos(d)}%"
+      title="${title}">
+    </div>
+  `;
+
 }
+
+// ========================================
+// FILTROS
+// ========================================
 
 function initFilters(){
- const opts=Object.keys(areas);
- ["filterArea","windowArea"].forEach(id=>{
-  const el=document.getElementById(id);
-  opts.forEach(a=>el.add(new Option(a,a)));
- });
+
+  const opts = Object.keys(areas);
+
+  ["filterArea","windowArea"].forEach(id=>{
+
+    const el = document.getElementById(id);
+
+    opts.forEach(a=>{
+      el.add(new Option(a,a));
+    });
+
+  });
+
 }
+
+// ========================================
+// CALENDARIO DE INICIOS
+// ========================================
+
 function renderWindow(){
- const area=document.getElementById("windowArea").value;
- const type=document.getElementById("windowType").value;
- const filtered=programs.filter(p=>(!area||p.area===area)&&(!type||p.type===type));
- const days=[...new Set(filtered.map(p=>iso(p.date)))].sort();
- document.getElementById("window").innerHTML=days.map(day=>{
-  const d=new Date(day+"T12:00:00");
-  const list=filtered.filter(p=>iso(p.date)===day);
-  return `<div class="day">
-   <div><h3>${fmt(d)}</h3>
-   <div class="day-sub">${list.length} programas programados</div></div>
-   ${list.map(p=>`<div class="program ${p.type==='M'?'master':''}">
-    <strong><span class="dot" style="background:${areas[p.area]}"></span>${p.area}</strong>
-    ${p.name}
-    <small>${p.type==='M'?'Con masterclass':'Re-edición'}</small>
-   </div>`).join("")}
-   <div class="master-foot">${list.some(p=>p.type==='M')?'Incluye masterclass':'Sin masterclass programada'}</div>
-  </div>`;
- }).join("")||'<div class="empty">No hay programas con estos filtros.</div>';
+
+  const area = document.getElementById("windowArea").value;
+  const type = document.getElementById("windowType").value;
+
+  const filtered = programs.filter(p=>
+    (!area || p.area===area) &&
+    (!type || p.type===type)
+  );
+
+  const days = [...new Set(filtered.map(p=>iso(p.date)))].sort();
+
+  document.getElementById("window").innerHTML = days.map(day=>{
+
+    const d = new Date(day+"T12:00:00");
+
+    const list = filtered.filter(p=>iso(p.date)===day);
+
+    return `
+      <div class="day">
+
+        <div>
+          <h3>${fmt(d)}</h3>
+          <div class="day-sub">
+            ${list.length} programas programados
+          </div>
+        </div>
+
+        ${list.map(p=>`
+
+          <div class="program ${p.type==='M'?'master':''}">
+
+            <strong>
+              <span class="dot" style="background:${areas[p.area]}"></span>
+              ${p.area}
+            </strong>
+
+            ${p.name}
+
+            <small>
+              ${p.type==='M'?'Con masterclass':'Re-edición'}
+            </small>
+
+          </div>
+
+        `).join("")}
+
+        <div class="master-foot">
+          ${list.some(p=>p.type==='M')
+            ?'Incluye masterclass'
+            :'Sin masterclass programada'}
+        </div>
+
+      </div>
+    `;
+
+  }).join("") || '<div class="empty">No hay programas con estos filtros.</div>';
+
 }
+
+// ========================================
+// ENCABEZADO DEL GANTT
+// ========================================
+
 function renderHeader(){
- let html=`<div class="timeline-header">
- <div class="task-label">Actividad / Programa</div><div class="time-head">`;
- for(let w=0;w<14;w++){
-  let d=addDays(startDate,w*7);
-  let month=d.toLocaleDateString("es-PE",{month:"short"});
-  html+=`<div class="week"><b>${month.toUpperCase()} ${d.getFullYear()}</b>${d.getDate()} ${d.toLocaleDateString("es-PE",{weekday:"short"})}</div>`;
- }
- return html+"</div></div>";
+
+  let html = `
+    <div class="timeline-header">
+
+      <div class="task-label">
+        Actividad / Programa
+      </div>
+
+      <div class="time-head">
+  `;
+
+  for(let w=0;w<14;w++){
+
+    let d = addDays(startDate,w*7);
+
+    let month = d.toLocaleDateString("es-PE",{
+      month:"short"
+    });
+
+    html += `
+      <div class="week">
+
+        <b>${month.toUpperCase()} ${d.getFullYear()}</b>
+
+        ${d.getDate()}
+        ${d.toLocaleDateString("es-PE",{weekday:"short"})}
+
+      </div>
+    `;
+
+  }
+
+  return html+"</div></div>";
+
 }
+
+// ========================================
+// FILAS DE ACTIVIDADES
+// ========================================
+
 function renderTask(a){
- let s=new Date(a.start+"T12:00:00");
- let e=addDays(new Date(a.end+"T12:00:00"),1);
- return `<div class="task-row">
- <div class="task-label">${a.name}<small>${a.owner}</small></div>
- <div class="track">${bar(s,e,a.color,a.name)}</div>
- </div>`;
+
+  let s = new Date(a.start+"T12:00:00");
+
+  let e = addDays(
+    new Date(a.end+"T12:00:00"),
+    1
+  );
+
+  return `
+
+    <div class="task-row">
+
+      <div class="task-label">
+
+        ${a.name}
+
+        <small>${a.owner}</small>
+
+      </div>
+
+      <div class="track">
+
+        ${bar(s,e,a.color,a.name)}
+
+      </div>
+
+    </div>
+
+  `;
+
 }
+
+// ========================================
+// FILAS DE PROGRAMAS
+// ========================================
+
 function renderProgram(p){
- let d=p.date;
- let setupStart=addDays(d,p.type==="M"?-60:-40);
- let setupEnd=addDays(d,p.type==="M"?-35:-30);
- let saleStart=setupEnd;
- let saleEnd=addDays(d,-1);
- let acompEnd=addDays(d,21);
- let webinar= date(2027,1,18);
- let master=addDays(d,-15);
- let committee=date(2027,2,5);
- let html=bar(setupStart,setupEnd,"blue","Alistamiento");
- html+=bar(saleStart,saleEnd,"teal","Comercialización");
- html+=bar(d,acompEnd,"gray","Acompañamiento");
- if(p.type==="M")html+=marker(master,"", "Masterclass D-15");
- html+=marker(committee,"line","Comité go/no-go");
- html+=marker(d,"start","Inicio del programa");
- return `<div class="task-row">
- <div class="task-label">${p.area} · ${p.name}<small>${p.type==="M"?"Con masterclass":"Re-edición"} · ${fmt(d)}</small></div>
- <div class="track">${html}</div></div>`;
+
+  let d = p.date;
+
+  let setupStart = addDays(
+    d,
+    p.type==="M" ? -60 : -40
+  );
+
+  let setupEnd = addDays(
+    d,
+    p.type==="M" ? -35 : -30
+  );
+
+  let saleStart = setupEnd;
+
+  let saleEnd = addDays(d,-1);
+
+  let acompEnd = addDays(d,21);
+
+  let master = addDays(d,-15);
+
+  let committee = date(2027,2,5);
+
+  let html = "";
+
+  html += bar(
+    setupStart,
+    setupEnd,
+    "blue",
+    "Alistamiento"
+  );
+
+  html += bar(
+    saleStart,
+    saleEnd,
+    "teal",
+    "Comercialización"
+  );
+
+  html += bar(
+    d,
+    acompEnd,
+    "gray",
+    "Acompañamiento"
+  );
+
+  if(p.type==="M"){
+
+    html += marker(
+      master,
+      "",
+      "Masterclass D-15"
+    );
+
+  }
+
+  html += marker(
+    committee,
+    "line",
+    "Comité go/no-go"
+  );
+
+  html += marker(
+    d,
+    "start",
+    "Inicio del programa"
+  );
+
+  return `
+
+    <div class="task-row">
+
+      <div class="task-label">
+
+        ${p.area} · ${p.name}
+
+        <small>
+          ${p.type==="M"?"Con masterclass":"Re-edición"}
+          · ${fmt(d)}
+        </small>
+
+      </div>
+
+      <div class="track">
+
+        ${html}
+
+      </div>
+
+    </div>
+
+  `;
+
 }
+
+// ========================================
+// DIBUJAR GANTT
+// ========================================
+
 function renderGantt(){
- const type=document.getElementById("filterType").value;
- const area=document.getElementById("filterArea").value;
- const group=document.getElementById("groupBy").value;
- let list=programs.filter(p=>(!type||p.type===type)&&(!area||p.area===area));
- let html=renderHeader();
- html+=`<div class="section-title">ACCIONES TRANSVERSALES</div>`;
- activities.forEach(a=>html+=renderTask(a));
- let groups={};
- list.forEach(p=>{
-  let key=group==="date"?iso(p.date):p.area;
-  if(!groups[key])groups[key]=[];
-  groups[key].push(p);
- });
- Object.keys(groups).sort().forEach(key=>{
-  let title=group==="date"?"Inicio "+fmt(new Date(key+"T12:00:00")):key;
-  html+=`<div class="section-title">${title} · ${groups[key].length} programas</div>`;
-  groups[key].forEach(p=>html+=renderProgram(p));
- });
- document.getElementById("gantt").innerHTML=html;
+
+  const type = document.getElementById("filterType").value;
+
+  const area = document.getElementById("filterArea").value;
+
+  const group = document.getElementById("groupBy").value;
+
+  let list = programs.filter(p=>
+    (!type || p.type===type) &&
+    (!area || p.area===area)
+  );
+
+  let html = renderHeader();
+
+  html += `
+    <div class="section-title">
+      ACCIONES TRANSVERSALES
+    </div>
+  `;
+
+  activities.forEach(a=>{
+    html += renderTask(a);
+  });
+
+  let groups = {};
+
+  list.forEach(p=>{
+
+    let key = group==="date"
+      ? iso(p.date)
+      : p.area;
+
+    if(!groups[key]){
+      groups[key] = [];
+    }
+
+    groups[key].push(p);
+
+  });
+
+  Object.keys(groups).sort().forEach(key=>{
+
+    let title = group==="date"
+      ? "Inicio "+fmt(new Date(key+"T12:00:00"))
+      : key;
+
+    html += `
+      <div class="section-title">
+
+        ${title}
+        · ${groups[key].length} programas
+
+      </div>
+    `;
+
+    groups[key].forEach(p=>{
+      html += renderProgram(p);
+    });
+
+  });
+
+  document.getElementById("gantt").innerHTML = html;
+
 }
+
+// ========================================
+// TABLA DE ACTIVIDADES
+// ========================================
+
 function renderActivities(){
- document.getElementById("activityTable").innerHTML=activities.map(a=>{
-  let status=a.progress===100?"Completada":a.progress===0?"Pendiente":"En ejecución";
-  let cls=a.progress===100?"":a.progress===0?"pending":"";
-  return `<tr>
-   <td><strong>${a.name}</strong></td>
-   <td>${a.owner}</td>
-   <td>${fmt(new Date(a.start+"T12:00:00"))} – ${fmt(new Date(a.end+"T12:00:00"))}</td>
-   <td><div style="display:flex;align-items:center;gap:8px">
-   <div class="progress"><span style="width:${a.progress}%"></span></div>${a.progress}%
-   </div></td>
-   <td><span class="status ${cls}">${status}</span></td>
-  </tr>`;
- }).join("");
- document.getElementById("activities").textContent=activities.length;
+
+  document.getElementById("activityTable").innerHTML =
+    activities.map(a=>{
+
+      let status = a.progress===100
+        ? "Completada"
+        : a.progress===0
+          ? "Pendiente"
+          : "En ejecución";
+
+      let cls = a.progress===100
+        ? ""
+        : a.progress===0
+          ? "pending"
+          : "";
+
+      return `
+
+        <tr>
+
+          <td>
+            <strong>${a.name}</strong>
+          </td>
+
+          <td>${a.owner}</td>
+
+          <td>
+            ${fmt(new Date(a.start+"T12:00:00"))}
+            –
+            ${fmt(new Date(a.end+"T12:00:00"))}
+          </td>
+
+          <td>
+
+            <div style="display:flex;align-items:center;gap:8px">
+
+              <div class="progress">
+                <span style="width:${a.progress}%"></span>
+              </div>
+
+              ${a.progress}%
+
+            </div>
+
+          </td>
+
+          <td>
+            <span class="status ${cls}">
+              ${status}
+            </span>
+          </td>
+
+        </tr>
+
+      `;
+
+    }).join("");
+
+  document.getElementById("activities").textContent =
+    activities.length;
+
 }
+
+// ========================================
+// MODAL
+// ========================================
+
 function openModal(){
- document.getElementById("modal").style.display="grid";
+
+  document.getElementById("modal").style.display="grid";
+
 }
+
 function closeModal(){
- document.getElementById("modal").style.display="none";
+
+  document.getElementById("modal").style.display="none";
+
 }
+
+// ========================================
+// GUARDAR ACTIVIDAD
+// ========================================
+
 function saveActivity(){
- let name=document.getElementById("newName").value.trim();
- let owner=document.getElementById("newOwner").value.trim();
- let start=document.getElementById("newStart").value;
- let end=document.getElementById("newEnd").value;
- let color=document.getElementById("newColor").value;
- if(!name||!start||!end){
-  toast("Completa el nombre y las fechas.");
-  return;
- }
- if(end<start){
-  toast("La fecha final no puede ser anterior.");
-  return;
- }
- activities.push({
-  id:Date.now(),name,owner:owner||"Sin asignar",
-  start,end,progress:0,color
- });
- renderGantt();
- renderActivities();
- closeModal();
- ["newName","newOwner","newStart","newEnd"].forEach(id=>document.getElementById(id).value="");
- toast("Actividad agregada correctamente.");
+
+  let name = document.getElementById("newName").value.trim();
+
+  let owner = document.getElementById("newOwner").value.trim();
+
+  let start = document.getElementById("newStart").value;
+
+  let end = document.getElementById("newEnd").value;
+
+  let color = document.getElementById("newColor").value;
+
+  if(!name || !start || !end){
+
+    toast("Completa el nombre y las fechas.");
+
+    return;
+
+  }
+
+  if(end<start){
+
+    toast("La fecha final no puede ser anterior.");
+
+    return;
+
+  }
+
+  activities.push({
+
+    id:Date.now(),
+
+    name,
+
+    owner:owner || "Sin asignar",
+
+    start,
+
+    end,
+
+    progress:0,
+
+    color
+
+  });
+
+  renderGantt();
+
+  renderActivities();
+
+  closeModal();
+
+  [
+    "newName",
+    "newOwner",
+    "newStart",
+    "newEnd"
+  ].forEach(id=>{
+
+    document.getElementById(id).value="";
+
+  });
+
+  toast("Actividad agregada correctamente.");
+
 }
+
+// ========================================
+// NOTIFICACIONES
+// ========================================
+
 function toast(msg){
- let el=document.getElementById("toast");
- el.textContent=msg;el.style.display="block";
- setTimeout(()=>el.style.display="none",2600);
+
+  let el = document.getElementById("toast");
+
+  el.textContent = msg;
+
+  el.style.display = "block";
+
+  setTimeout(()=>{
+    el.style.display="none";
+  },2600);
+
 }
+
+// ========================================
+// INICIALIZACIÓN
+// ========================================
+
 initFilters();
+
 renderWindow();
+
 renderGantt();
+
 renderActivities();
+
 </script>
+
 </body>
 </html>
